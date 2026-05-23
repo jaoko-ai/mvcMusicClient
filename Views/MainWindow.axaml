@@ -1,0 +1,46 @@
+<Window
+    x:Class="musicClient.Views.MainWindow"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="using:musicClient.ViewModels"
+    Title="musicClient"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    x:DataType="vm:MainWindowViewModel"
+    Icon="/Assets/avalonia-logo.ico"
+    mc:Ignorable="d">
+
+    <Design.DataContext>
+        <!--
+            This only sets the DataContext for the previewer in an IDE,
+            to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs)
+        -->
+        <vm:MainWindowViewModel />
+    </Design.DataContext>
+    <StackPanel>
+        <TextBlock
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Text="{Binding Title}" />
+        <Panel>
+            <TextBox
+                Name="input_field"
+                Width="800"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Bottom"
+                PlaceholderText="Request a title" />
+            <Button
+                HorizontalAlignment="Right"
+                VerticalAlignment="Bottom"
+                Click="Button_Click">
+                Query
+            </Button>
+        </Panel>
+        <Panel>
+            <ListBox x:Name="titles" ItemsSource="{Binding Items}" />
+        </Panel>
+    </StackPanel>
+
+</Window>
