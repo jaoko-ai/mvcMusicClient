@@ -12,13 +12,10 @@
     Icon="/Assets/avalonia-logo.ico"
     mc:Ignorable="d">
 
-    <Design.DataContext>
-        <!--
-            This only sets the DataContext for the previewer in an IDE,
-            to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs)
-        -->
-        <vm:MainWindowViewModel />
-    </Design.DataContext>
+    <!--
+        Design-time DataContext removed to avoid XML namespace errors in the designer.
+        Set the runtime DataContext in code (e.g., App.axaml.cs) or add a proper xmlns mapping if needed.
+    -->
     <StackPanel>
         <TextBlock
             HorizontalAlignment="Center"
@@ -38,9 +35,23 @@
                 Query
             </Button>
         </Panel>
-        <Panel>
-            <ListBox x:Name="titles" ItemsSource="{Binding Items}" />
-        </Panel>
+        <Grid Height="390" RowDefinitions="*">
+            <ListBox
+                x:Name="titles"
+                Grid.Row="0"
+                ItemsSource="{Binding ItemsList}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Margin="4">
+                            <TextBlock FontWeight="Bold" Text="{Binding Author}" />
+                            <TextBlock Text="{Binding Title}" />
+                            <TextBlock Text="{Binding Duration}" />
+                            <TextBlock Text="{Binding Url}" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Grid>
     </StackPanel>
 
 </Window>
