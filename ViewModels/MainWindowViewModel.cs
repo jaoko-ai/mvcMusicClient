@@ -20,5 +20,8 @@ public partial class MainWindowViewModel : ViewModelBase
         var data = new ItemsTable(author, title, url, duration);
         ItemsList.Add(data);
     }
+
+    [ObservableProperty]
+    private string loadingStatus = "Nothing loaded yet";
 }
 

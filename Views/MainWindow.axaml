@@ -39,6 +39,7 @@
             <ListBox
                 x:Name="titles"
                 Grid.Row="0"
+                DoubleTapped="titles_DoubleTapped"
                 ItemsSource="{Binding ItemsList}">
                 <ListBox.ItemTemplate>
                     <DataTemplate>
@@ -52,6 +53,8 @@
                 </ListBox.ItemTemplate>
             </ListBox>
         </Grid>
+
+        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Bottom" />
     </StackPanel>
 
 </Window>
